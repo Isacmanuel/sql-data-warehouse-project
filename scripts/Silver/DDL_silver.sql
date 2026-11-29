@@ -27,12 +27,13 @@ IF OBJECT_ID('silver.crm_prd_info', 'U') IS NOT NULL
     DROP TABLE silver.crm_prd_info;
 CREATE TABLE silver.crm_prd_info (
     prd_id           INT,
-    prd_key          NVARCHAR(50),
+    cat_id           NVARCHAR(50),
+    prd_key           NVARCHAR(50),
     prd_nm           NVARCHAR(50),
     prd_cost         INT,
     prd_line         NVARCHAR(50),
-    prd_start_dt     DATETIME,
-    prd_end_dt       DATETIME,
+    prd_start_dt     DATE,
+    prd_end_dt       DATE,
     dwh_create_date  DATETIME2 DEFAULT GETDATE()
 );
 
@@ -68,6 +69,17 @@ IF OBJECT_ID('silver.erp_loc_a101', 'U') IS NOT NULL
 CREATE TABLE silver.erp_loc_a101 (
     CID              NVARCHAR(50),
     CNTRY            NVARCHAR(50),
+    dwh_create_date  DATETIME2 DEFAULT GETDATE()
+);
+
+
+IF OBJECT_ID('silver.erp_px_catg1v2', 'U') IS NOT NULL
+    DROP TABLE silver.erp_px_catg1v2;
+CREATE TABLE silver.erp_px_catg1v2 (
+    ID               NVARCHAR(50),
+    CAT              NVARCHAR(50),
+    SUBCAT           NVARCHAR(50),
+    MAINTENANCE      NVARCHAR(50),
     dwh_create_date  DATETIME2 DEFAULT GETDATE()
 );
 
